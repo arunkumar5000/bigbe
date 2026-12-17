@@ -1,0 +1,17 @@
+
+CREATE TABLE titles_title (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE titles_titledetail (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title_id BIGINT NOT NULL,
+    title_image VARCHAR(255) NOT NULL,
+    summary VARCHAR(1000) NOT NULL,
+
+    CONSTRAINT fk_title_detail
+        FOREIGN KEY (title_id)
+        REFERENCES titles_title(id)
+        ON DELETE CASCADE
+);
