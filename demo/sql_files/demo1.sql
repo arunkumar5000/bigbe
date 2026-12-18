@@ -17,3 +17,16 @@ CREATE TABLE titles_titledetail (
 );
 
 alter table titles_titledetail modify column title_image varchar(1000) not null;
+
+CREATE TABLE titles_titlebullet (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title_id BIGINT NOT NULL,
+    text VARCHAR(300) NOT NULL,
+
+    CONSTRAINT fk_bullet_title
+        FOREIGN KEY (title_id)
+        REFERENCES titles_title(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_bullet_title (title_id)
+);
