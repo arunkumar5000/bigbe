@@ -15,3 +15,5 @@ CREATE TABLE titles_titledetail (
         REFERENCES titles_title(id)
         ON DELETE CASCADE
 );
+
+alter table titles_titledetail modify column title_image varchar(1000) not null;
