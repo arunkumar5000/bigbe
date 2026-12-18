@@ -13,6 +13,14 @@ class Title(models.Model):
         db_table = "titles_title"
         managed = False
 
+class TitleBullet(models.Model):
+    title = models.ForeignKey(Title, on_delete=models.CASCADE, related_name="bullets")
+    text = models.CharField(max_length=300)
+
+    class Meta:
+        db_table = "titles_titlebullet"
+        managed = False
+        ordering = ["id"]
 
 class TitleDetail(models.Model):
     title = models.ForeignKey(
@@ -26,3 +34,4 @@ class TitleDetail(models.Model):
     class Meta:
         db_table = "titles_titledetail"
         managed = False
+
